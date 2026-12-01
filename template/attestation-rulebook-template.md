@@ -152,7 +152,9 @@ has been issued as a QEAA or Pub-EAA SHALL be defined. Similarly, according to A
 of [Topic 12] of Annex 2 of the ARF a similar indication SHOULD be defined for non-qualified EAA.
 
 [ETSI TS 119 472-1] defines the attribute `category` which can have
-the values "urn:etsi:esi:eaa:eu:qualified" or "urn:etsi:esi:eaa:eu:pub". For non-qualified attestations, no value is specified; this document therefore specifies the value "eaa:eu:non-qualified".
+the values "urn:etsi:esi:eaa:eu:qualified" or "urn:etsi:esi:eaa:eu:pub". For non-qualified attestations, no value is specified; this document therefore specifies the value "urn:etsi:esi:eaa:eu:non-qualified".
+
+*NOTE ETSI TS 119 472-1 v1.2.1, requirements EAA-5.2.2.1-01 and EAA-6.2.2.1-01, forbid the presence of the attribute `category` for non-qualified attestations. The EC has requested ETSI to change these requirements to a recommendation that this attribute should be present for such attestations, with the value given above.*
 
 *In the following subsections 2.1 - 2.7 define in an encoding independent manner all
 mandatory, optional, and conditional attributes and metadata. In each subsection
