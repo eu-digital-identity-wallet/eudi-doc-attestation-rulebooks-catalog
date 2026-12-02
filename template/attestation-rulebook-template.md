@@ -6,7 +6,7 @@
 | 1.3 | 02-12-2025 | Add complete change history; include the optional `cryptographically_bound_to` attribute specified in ARB_28; removed recommendation to define a JSON schema for SD-JWT VC-based attestations. |
 | 1.4 | 09-03-2026 | Fixing incorrect 'device-bound' wording related to cryptographically_bound_to attribute in chapter 4. |
 | 1.5 | 08-07-2026 | Changing `attestation_legal_category` attribute to `category` for compliance with [ETSI TS 119 472-1], and changing its possible values accordingly. Updated information regarding trust anchors. Added requirement regarding URLs of Attestation Status Lists or Attestation Revocation Lists. |
-| 1.6 | 01-12-2026 | Changing the value of `category` for non-qualified EAAs to "urn:etsi:esi:eaa:eu:non-qualified", to be aligned with existing values in [ETSI TS 119 472-1]. Added a note to explain the EC change request done to ETSI. Replacing references in chapter 8 with a reference to chapter 10 of the ARF main document. |
+| 1.6 | 01-12-2026 | Changing the value of `category` for non-qualified EAAs to "urn:etsi:esi:eaa:eu:non-qualified", to be aligned with existing values in [ETSI TS 119 472-1]. Added a note to explain the EC change request done to ETSI. Replacing references in chapter 8 with a reference to chapter 10 of the ARF main document. Fixing referenc in chapter 4 from ARB_27 to ARB_28. Fixing references for `category` attribute to [ETSI TS 119 472-1], clause 6.2.2 (for mdocs) and clause 5.2.2 (for SD-JWT VCs) |
 
 # Attestation Rulebook for attestations of type  *ADD THE ATTESTATION TYPE HERE*
 
@@ -278,7 +278,7 @@ the applicable EU-wide or sectoral namespace (see ARB_10 in [Topic 12]).
 | family_name | family_name | tstr | com.example.att.1|
 
 *The corresponding entry for the `category` attribute defined
-in Section 2.1 SHALL be (see [ETSI TS 119 472-2], clause 6.2.2.1):*
+in Section 2.1 SHALL be (see [ETSI TS 119 472-1], clause 6.2.2):*
 
 | **Data Identifier** | **Attribute identifier** | **Encoding format** |**Namespace**|
 |------------------------|--------------|------------------|------------------|
@@ -349,7 +349,7 @@ in Section 2.1 SHALL be:*
 
 | **Data Identifier** | **Attribute identifier** | **Encoding format** | **Notes** |**Disclosable**|
 |---------------------|--------------------------|---------------------|-----------|---------------|
-| category | category | string | Defined in [ETSI TS 119 472-1] |MUST NOT|
+| category | category | string | Defined in [ETSI TS 119 472-1 clause 5.2.2] | MUST NOT |
 
 Finally, illustrative examples SHALL be included.
 
