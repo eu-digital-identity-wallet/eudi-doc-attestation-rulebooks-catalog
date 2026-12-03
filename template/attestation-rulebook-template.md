@@ -152,7 +152,7 @@ an indication, at least in a form suitable for automated processing, that the at
 has been issued as a QEAA or Pub-EAA SHALL be defined. Similarly, according to ARB_12
 of [Topic 12] of Annex 2 of the ARF a similar indication SHOULD be defined for non-qualified EAA.
 
-[ETSI TS 119 472-1] defines the attribute `category` which can have
+[ETSI TS 119 472-1] v1.2.1 defines the attribute `category` which can have
 the values "urn:etsi:esi:eaa:eu:qualified" or "urn:etsi:esi:eaa:eu:pub". For non-qualified attestations, no value is specified; this document therefore specifies the value "urn:etsi:esi:eaa:eu:non-qualified".
 
 *NOTE ETSI TS 119 472-1 v1.2.1, requirements EAA-5.2.2.1-01 and EAA-6.2.2.1-01, forbid the presence of the attribute `category` for non-qualified attestations. The EC has requested ETSI to change these requirements to a recommendation that this attribute should be present for such attestations, with the value given above.*
@@ -388,19 +388,13 @@ Digital Identity Cooperation Group established pursuant to Article 46e(1) of the
 *Briefly describe the primary use cases or scenarios for which this attestation
 type is intended*
 
-*Additionally, in this section it SHOULD  be specified whether a Relying Party receiving the attestation
-must request and verify a PID (see ARB_28 in [Topic 12]). Also beyond PID verification,
-it SHOULD be defined what other key obligations does a Relying Party have when processing
+*Additionally, in this section it SHOULD be defined what obligations does a Relying Party have when processing
 this attestation type (e.g., signature verification, freshness checks)*
 
 *Furthermore, provide potential presentation requirements, e.g., are there specific
 requirements for how this attestation must be presented (e.g., online, offline, specific protocols)?"*
 
 *Specify whether an attestation of this type SHALL or SHOULD be device-bound or non-device-bound, see ARB_34 in [Topic 12]*
-
-*If an attestation of this type is device-bound, specify if it SHALL, SHOULD or MAY be cryptographically bound to another type of attestation on the same Wallet Unit. If needed (based on this decision), include the attribute `cryptographically_bound_to` defined in ARB_28 as an optional, recommended, or mandatory attribute in [Section 2.5](#26-optional-metadata). If present in an Attestation Rulebook, the identifier for this attribute SHALL be "cryptographically_bound_to" for both ISO/IEC 18013-5 and SD-JWT VC-compliant attestations, and its contents SHALL be a `tstr` or `string` (as applicable) containing an attestation type or vct (see ARB_05). Finally, specify the value of the `tstr` or `string`.* 
-
-*EXAMPLE   In case an attestation type of this type must be bound to a PID, the value of the `tstr` or `string` must be set to "eu.europa.ec.eudi.pid.1" or "urn:eudi:pid:1". Note that it does not matter whether the attestation type or the vct value is used.*
 
 *Finally, in this section information about potential transactional data
 SHALL be defined; see [Topic 20] of Annex 2 of the ARF.*
@@ -416,7 +410,7 @@ be used for the verification of an attestation SHALL be defined in this section.
 attributes, from the Wallet Unit. Subsequently, it verifies the signature over
 the PID or attestation. To do this for PIDs, QEAAs, and PuB-EAAs, the Relying Party
 Instance uses a trust anchor of the Provider obtained from a LoTE or Trusted List. Note
-that the Provider may use an intermediate signing certificate to sign the PID or attestation, and use the trust anchor to sign the
+that the Provider may use one or more intermediate signing certificate to sign the PID or attestation, and use the trust anchor to sign the top-level
 signing certificate, instead of signing the PID or attestation directly with the
 trust anchor.
 
