@@ -4,8 +4,9 @@
 | 1.1 | 20-08-2025 | Allowing private names specific to the attestation type for JSON claims; adding requirements to specify whether a claim is selectively disclosable. |
 | 1.2 | 07-10-2025 | Fixing markdown issues; adding requirement to Chapter 4 regarding the need to specify whether an attestation is device-bound or non-device-bound. |
 | 1.3 | 02-12-2025 | Add complete change history; include the optional `cryptographically_bound_to` attribute specified in ARB_28; removed recommendation to define a JSON schema for SD-JWT VC-based attestations. |
-| 1.4 | 09-03-2026 | Fixing incorrect 'device-bound' wording related to cryptographically_bound_to attribute in chapter 4. |
+| 1.4 | 09-03-2026 | Fixing incorrect 'device-bound' wording related to `cryptographically_bound_to` attribute in chapter 4. |
 | 1.5 | 08-07-2026 | Changing `attestation_legal_category` attribute to `category` for compliance with [ETSI TS 119 472-1], and changing its possible values accordingly. Updated information regarding trust anchors. Added requirement regarding URLs of Attestation Status Lists or Attestation Revocation Lists. |
+| 1.6 | 01-12-2026 | Changing the value of `category` for non-qualified EAAs to "urn:etsi:esi:eaa:eu:non-qualified", to be aligned with existing values in [ETSI TS 119 472-1]. Added a note to explain the EC change request done to ETSI. Replacing references in chapter 8 with a reference to chapter 10 of the ARF main document. Removing reference to empty ARB_27 in chapter 4. Fixing references for `category` attribute to [ETSI TS 119 472-1], clause 6.2.2 (for mdocs) and clause 5.2.2 (for SD-JWT VCs). Removing attribute `cryptographically_bound_to` and references to ARB_28, since there is no approved method to cryptographically bind attestations to other attestations at the moment. |
 
 # Attestation Rulebook for attestations of type  *ADD THE ATTESTATION TYPE HERE*
 
@@ -151,8 +152,10 @@ an indication, at least in a form suitable for automated processing, that the at
 has been issued as a QEAA or Pub-EAA SHALL be defined. Similarly, according to ARB_12
 of [Topic 12] of Annex 2 of the ARF a similar indication SHOULD be defined for non-qualified EAA.
 
-[ETSI TS 119 472-1] defines the attribute `category` which can have
-the values "urn:etsi:esi:eaa:eu:qualified" or "urn:etsi:esi:eaa:eu:pub". For non-qualified attestations, no value is specified; this document therefore specifies the value "eaa:eu:non-qualified".
+[ETSI TS 119 472-1] v1.2.1 defines the attribute `category` which can have
+the values "urn:etsi:esi:eaa:eu:qualified" or "urn:etsi:esi:eaa:eu:pub". For non-qualified attestations, no value is specified; this document therefore specifies the value "urn:etsi:esi:eaa:eu:non-qualified".
+
+*NOTE ETSI TS 119 472-1 v1.2.1, requirements EAA-5.2.2.1-01 and EAA-6.2.2.1-01, forbid the presence of the attribute `category` for non-qualified attestations. The EC has requested ETSI to change these requirements to a recommendation that this attribute should be present for such attestations, with the value given above.*
 
 *In the following subsections 2.1 - 2.7 define in an encoding independent manner all
 mandatory, optional, and conditional attributes and metadata. In each subsection
@@ -275,7 +278,7 @@ the applicable EU-wide or sectoral namespace (see ARB_10 in [Topic 12]).
 | family_name | family_name | tstr | com.example.att.1|
 
 *The corresponding entry for the `category` attribute defined
-in Section 2.1 SHALL be (see [ETSI TS 119 472-2], clause 6.2.2.1):*
+in Section 2.1 SHALL be (see [ETSI TS 119 472-1], clause 6.2.2):*
 
 | **Data Identifier** | **Attribute identifier** | **Encoding format** |**Namespace**|
 |------------------------|--------------|------------------|------------------|
@@ -346,7 +349,7 @@ in Section 2.1 SHALL be:*
 
 | **Data Identifier** | **Attribute identifier** | **Encoding format** | **Notes** |**Disclosable**|
 |---------------------|--------------------------|---------------------|-----------|---------------|
-| category | category | string | Defined in [ETSI TS 119 472-1] |MUST NOT|
+| category | category | string | Defined in [ETSI TS 119 472-1 clause 5.2.2] | MUST NOT |
 
 Finally, illustrative examples SHALL be included.
 
@@ -385,19 +388,13 @@ Digital Identity Cooperation Group established pursuant to Article 46e(1) of the
 *Briefly describe the primary use cases or scenarios for which this attestation
 type is intended*
 
-*Additionally, in this section it SHOULD  be specified whether a Relying Party receiving the attestation
-must request and verify a PID (see ARB_27 in [Topic 12]). Also beyond PID verification,
-it SHOULD be defined what other key obligations does a Relying Party have when processing
+*Additionally, in this section it SHOULD be defined what obligations does a Relying Party have when processing
 this attestation type (e.g., signature verification, freshness checks)*
 
 *Furthermore, provide potential presentation requirements, e.g., are there specific
 requirements for how this attestation must be presented (e.g., online, offline, specific protocols)?"*
 
 *Specify whether an attestation of this type SHALL or SHOULD be device-bound or non-device-bound, see ARB_34 in [Topic 12]*
-
-*If an attestation of this type is device-bound, specify if it SHALL, SHOULD or MAY be cryptographically bound to another type of attestation on the same Wallet Unit. If needed (based on this decision), include the attribute `cryptographically_bound_to` defined in ARB_28 as an optional, recommended, or mandatory attribure in [Section 2.5](#26-optional-metadata). If present in an Attestation Rulebook, the identifier for this attribute SHALL be "cryptographically_bound_to" for both ISO/IEC 18013-5 and SD-JWT VC-compliant attestations, and its contents SHALL be a `tstr` or `string` (as applicable) containing an attestation type or vct (see ARB_05). Finally, specify the value of the `tstr` or `string`.* 
-
-*EXAMPLE   In case an attestation type of this type must be bound to a PID, the value of the `tstr` or `string` must be set to "eu.europa.ec.eudi.pid.1" or "urn:eudi:pid:1". Note that it does not matter whether the attestation type or the vct value is used.*
 
 *Finally, in this section information about potential transactional data
 SHALL be defined; see [Topic 20] of Annex 2 of the ARF.*
@@ -413,7 +410,7 @@ be used for the verification of an attestation SHALL be defined in this section.
 attributes, from the Wallet Unit. Subsequently, it verifies the signature over
 the PID or attestation. To do this for PIDs, QEAAs, and PuB-EAAs, the Relying Party
 Instance uses a trust anchor of the Provider obtained from a LoTE or Trusted List. Note
-that the Provider may use an intermediate signing certificate to sign the PID or attestation, and use the trust anchor to sign the
+that the Provider may use one or more intermediate signing certificate to sign the PID or attestation, and use the trust anchor to sign the top-level
 signing certificate, instead of signing the PID or attestation directly with the
 trust anchor.
 
@@ -459,20 +456,4 @@ general EUDI framework, ARF, and relevant regulations*
 
 ## 8 References
 
-| **Item Reference** | **Standard name/details**|
-|--------------------|---------------------------|
-| [European Digital Identity Regulation] | [Regulation (EU) 2024/1183](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401183) of the European Parliament and of the Council of 11 April 2024 amending Regulation (EU) No 910/2014 as regards establishing the European Digital Identity Framework |
-| [HAIP] | Yasuda, K. *et al,* OpenID4VC High Assurance Interoperability Profile, OpenId Foundation, Version draft-03 |
-| [IANA-JWT-Claims] | IANA JSON Web Token Claims Registry. Available: <https://www.iana.org/assignments/jwt/jwt.xhtml> |
-| [ISO/IEC 18013-5] |  ISO/IEC 18013-5, Personal identification --- ISO-compliant driving licence - Part 5: Mobile driving licence (mDL) application, First edition, 2021-09 |
-| [OIDC] | Sakimura, N. et al., "OpenID Connect Core 1.0", OpenID Foundation. Available: <https://openid.net/specs/openid-connect-core-1_0.html> |
-| [RFC 3339] | RFC 3339  - Date and Time on the Internet: Timestamps, G. Klyne et al., July 2002 |
-| [RFC 8610] | RFC 8610  - Concise Data Definition Language (CDDL): A Notational Convention to Express Concise Binary Object Representation (CBOR) and JSON Data Structures, H. Birkholz et al., June 2019 |
-| [RFC 8943] | RFC 8943  - Concise Binary Object Representation (CBOR) Tags for Date, M. Jones et al., November 2020 |
-| [RFC 8949] | RFC 8949 - Concise Binary Object Representation (CBOR), C. Bormann et al., December 2020 |
-| [SD-JWT VC] |  SD-JWT-based Verifiable Credentials (SD-JWT VC). Available: <https://datatracker.ietf.org/doc/draft-ietf-oauth-sd-jwt-vc/>, version draft-ietf-oauth-sd-jwt-vc-09  |
-| [Topic 7] | ARF Annex 2 - Topic 7 - Attestation revocation and revocation checking Available: <https://eu-digital-identity-wallet.github.io/eudi-doc-architecture-and-reference-framework/latest/annexes/annex-2/annex-2-high-level-requirements/#a237-topic-7-attestation-revocation-and-revocation-checking>|
-| [Topic 10] | ARF Annex 2 - Topic 10 - Issuing a PID or attestation to a Wallet Unit: <https://eu-digital-identity-wallet.github.io/eudi-doc-architecture-and-reference-framework/latest/annexes/annex-2/annex-2-high-level-requirements/#a2310-topic-10-issuing-a-pid-or-attestation-to-a-wallet-unit>|
-| [Topic 12] | ARF Annex 2 - Topic 12 - Attestation Rulebooks, Available: <https://eu-digital-identity-wallet.github.io/eudi-doc-architecture-and-reference-framework/latest/annexes/annex-2/annex-2-high-level-requirements/#a2312-topic-12-attestation-rulebooks>|
-| [Topic 20] | ARF Annex 2 - Strong User authentication for electronic payments, Available: <https://eu-digital-identity-wallet.github.io/eudi-doc-architecture-and-reference-framework/latest/annexes/annex-2/annex-2-high-level-requirements/#a2320-topic-20-strong-user-authentication-for-electronic-payments>|
-| [W3C VCDM v2.0] | Sporny, M. *et al,* Verifiable Credentials Data Model v2.0, W3C Recommendation.  |
+Please refer to the ARF main document, chapter 10.
